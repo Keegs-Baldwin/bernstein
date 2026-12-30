@@ -1,0 +1,30 @@
+# No PDB for Redis and PostgreSQL: with one replica it would block a drain forever
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: poll
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: poll
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: result
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: result
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: worker
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: worker

@@ -1,0 +1,26 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: bernstein
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: bernstein
+    includeSelectors: false
+
+resources:
+  - namespace.yaml
+  - postgres-statefulset.yaml
+  - postgres-service.yaml
+  - postgres-configmap.yaml
+  - redis-deployment.yaml
+  - redis-service.yaml
+  - poll-deployment.yaml
+  - poll-service.yaml
+  - worker-deployment.yaml
+  - result-deployment.yaml
+  - app-configmap.yaml
+  - result-service.yaml
+  - poll-hpa.yaml
+  - result-hpa.yaml
+  - pdb.yaml

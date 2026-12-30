@@ -1,0 +1,10 @@
+# Personal notes (not shared for now)
+README_RUN.md
+
+# Local secrets
+.env
+
+# Build output
+poll-application/worker/target/
+node_modules/
+__pycache__/

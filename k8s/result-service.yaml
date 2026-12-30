@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: result
+spec:
+  selector:
+    app: result
+  ports:
+    - port: 80
+      targetPort: 80
+  type: LoadBalancer
+  # Socket.IO (long-polling) needs every request of a browser on the same pod:
+  # Local keeps the client IP so that ClientIP affinity can work.
+  externalTrafficPolicy: Local
+  sessionAffinity: ClientIP
